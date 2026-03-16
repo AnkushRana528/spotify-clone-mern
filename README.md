@@ -1,83 +1,102 @@
-# Music-Streaming-Application
-Building a Music Streaming Application just like Spotify
+# Music Streaming Application – Spotify Clone
 
-A Spotify-style web app with role-based access and MongoDB backend.
+Full-stack **Spotify-inspired** music streaming platform built with **MERN stack** (MongoDB, Express.js, React, Node.js) as a major learning & portfolio project.
+
+**GitHub**: https://github.com/AnkushRana528/spotify-clone-mern
 
 ## Features
 
-- **Admin panel capabilities**
-  - Upload new song files from device.
-  - Delete any existing song.
-  - Optionally upload songs on behalf of an artist by selecting artist from the list.
-- **Artist panel capabilities**
-  - Login as artist.
-  - Upload own song files.
-  - Delete only own uploaded songs.
-- **Listener capabilities**
-  - Login as listener.
-  - Browse songs.
-  - Follow artists.
-  - Open playable audio links from uploaded files.
-- **Backend**
-  - Node.js + Express + MongoDB (Mongoose).
-  - JWT-based authentication.
-  - Role-based authorization.
-  - Multipart audio upload with Multer.
+- User authentication & role-based authorization  
+  • Listener – browse, like, play, create playlists  
+  • Artist – upload songs & manage own content  
+  • Admin – moderate users, suspend accounts, view stats
+- Song upload with automatic metadata extraction (title, artist, duration, genre)
+- Playback controls: queue, recent plays, play/pause/next/previous
+- Playlists: personal + public/community playlists
+- Like songs, follow artists
+- Responsive design (mobile + desktop friendly)
+- Cloudinary for audio & cover image storage
+- JWT authentication + rate limiting on login
 
 ## Tech Stack
 
-- Node.js
-- Express
-- MongoDB + Mongoose
-- Multer (file upload)
-- Vanilla HTML/CSS/JS frontend
+**Frontend**  
+• React (Vite)  
+• Custom CSS / Tailwind (depending on your version)  
+• HTML5 `<audio>` element + custom player UI
+
+**Backend**  
+• Node.js + Express.js  
+• MongoDB (Atlas)  
+• Mongoose ODM  
+• JWT for authentication  
+• Multer + Cloudinary for file uploads  
+• music-metadata for ID3 tag parsing
+
+**Other**  
+• WebSocket (optional real-time notifications)  
+• Express-rate-limit  
+• Helmet, CORS, Morgan (logging)
 
 ## Project Structure
+Music-Streaming-Application/
+├── public/                 # static frontend files (index.html, app.js, styles.css)
+├── routes/                 # API endpoints
+│   ├── auth.js
+│   ├── songs.js
+│   ├── playlists.js
+│   ├── albums.js
+│   └── ...
+├── models/                 # Mongoose schemas
+│   ├── User.js
+│   ├── Song.js
+│   ├── Playlist.js
+│   └── ...
+├── middleware/             # auth, validation, rate-limit
+├── utils/                  # cloudinary, email, websocket, seedAdmin
+├── scripts/                # bulk-upload, migrations, debug tools
+└── server.js               # main Express app entry
 
-- `server.js` – app bootstrap, Mongo connection, API + static hosting
-- `models/` – MongoDB models (`User`, `Song`)
-- `routes/` – auth, songs upload/delete, and artist-follow APIs
-- `middleware/` – authentication and role checks
-- `uploads/` – local storage for uploaded audio files (auto-created)
-- `public/` – frontend UI for registration/login/song management/following
+## Setup Instructions (Local Development)
 
-## Setup
-
-1. Install dependencies:
-
+1. Clone the repository
    ```bash
+   git clone https://github.com/AnkushRana528/spotify-clone-mern.git
+   cd spotify-clone-mern
+2. Install backend dependenciesBash
    npm install
-   ```
-
-2. Create a `.env` file:
-
-   ```env
-   PORT=3000
-   MONGODB_URI=mongodb://127.0.0.1:27017/music_streaming_app
-   JWT_SECRET=replace_with_a_long_random_secret
-   ```
-
-3. Start the server:
-
-   ```bash
+3. Create .env file (use .env.example as template)
+   cp .env.example .env
+   Fill in:
+    MONGODB_URI
+    JWT_SECRET
+    CLOUDINARY_* keys (cloud_name, api_key, api_secret)
+4. Start the serverBash
    npm run dev
-   ```
+   # or node server.js
+5. Open frontend (if separate folder or Vite project)
+   cd public   # or frontend/
+   npm install
+   npm run dev
+   Visit: http://localhost:5173 (or whatever port Vite uses)
+Important Notes
 
-4. Open app in browser:
+This is a non-commercial, educational / portfolio project
+No copyrighted commercial music is included
+Uses royalty-free or self-uploaded tracks only
+Intended for learning full-stack development, authentication, file handling, and media playback
 
-   - `http://localhost:3000`
+Future Plans / To-do
 
-## API Summary
+Real-time queue sync with WebSocket
+Song recommendations based on likes & recent plays
+Fuzzy search & better filtering
+Dark/Light theme toggle
+Mobile app version (React Native)
 
-- `POST /api/auth/register` – register (admin/artist/listener)
-- `POST /api/auth/login` – login and receive JWT
-- `GET /api/songs` – list songs
-- `POST /api/songs` – upload song (admin/artist, multipart field: `audioFile`, optional admin-only `artistId`)
-- `DELETE /api/songs/:id` – delete song (admin or owning artist)
-- `GET /api/artists` – list artists
-- `POST /api/artists/:artistId/follow` – follow artist (listener)
+License
+MIT License – feel free to learn from the code.
+Do not use for commercial purposes without permission.
 
-## Notes
-
-- Current implementation stores uploaded audio files on local disk (`uploads/songs`).
-- For production, store media in cloud storage (S3/Cloudinary) and keep only metadata in MongoDB.
+Made with ❤️ by Ankush Rana – March 2026
+Learning | Full-Stack | Music Streaming | MERN
