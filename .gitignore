@@ -1,0 +1,23 @@
+# Environment
+.env
+.env.local
+.env.development
+.env.production
+
+# Dependencies
+node_modules/
+.next/
+dist/
+build/
+
+# Logs & temp
+*.log
+.DS_Store
+Thumbs.db
+
+# Database dumps (if any)
+*.sql
+*.dump
+
+# Uploads folder if it contains real files
+uploads/

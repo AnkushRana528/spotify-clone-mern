@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login • Spotify Clone</title>
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <section class="auth-card">
+      <div class="brand">Spotify<span>Clone</span></div>
+      <h1>Login</h1>
+      <p class="meta">Access your role-based dashboard.</p>
+      <form id="loginForm">
+        <input name="email" type="email" placeholder="Email" required />
+        <input name="password" type="password" placeholder="Password" required />
+        <button class="primary" type="submit">Login</button>
+      </form>
+      <p class="meta">No account yet? <a href="/register.html">Create one</a></p>
+      <pre id="status"></pre>
+    </section>
+    <script src="login.js"></script>
+  </body>
+</html>
